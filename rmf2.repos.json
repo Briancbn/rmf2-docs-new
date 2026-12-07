@@ -3,7 +3,7 @@
     "name": "vda5050_core",
     "url": "https://github.com/ros-industrial/vda5050_core.git",
     "type": "git",
-    "version": "develop",
+    "version": "0.1.0",
     "docs": [
       {
         "type": "doxygen",
@@ -16,7 +16,7 @@
     "name": "rmf2_scheduler",
     "url": "https://github.com/ros-industrial/rmf2_scheduler.git",
     "type": "git",
-    "version": "main",
+    "version": "0.3.0rc1",
     "docs": [
       {
         "type": "doxygen",
@@ -29,7 +29,7 @@
     "name": "res_mapf",
     "url": "https://github.com/ros-industrial/res_mapf.git",
     "type": "git",
-    "version": "main",
+    "version": "0.1.0",
     "docs": [
       {
         "type": "griffe",
@@ -48,7 +48,7 @@
     "name": "rmf2_task_orchestrator",
     "url": "https://github.com/ros-industrial/rmf2_task_orchestrator.git",
     "type": "git",
-    "version": "main",
+    "version": "v0.1.0",
     "docs": [
       {
         "type": "rustdoc",
