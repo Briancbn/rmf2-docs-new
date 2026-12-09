@@ -25,7 +25,12 @@ interface GriffeConfig {
   // griffe runs there via `uv run` so the target packages are on its search path.
   projectDir?: string
   // Packages to document, e.g. ["res_mapf_planning"].
-  srcPaths: string[]
+  srcPaths?: string[]
+  // Package index to install the published wheel from, e.g.
+  // "https://pypi.org/simple". The distribution installed is `name==version`
+  // from the repo entry. Mutually exclusive with projectDir/srcPaths: building
+  // from source needs a compiler and the project's native deps, which CI lacks.
+  index?: string
 }
 
 // Tags to keep when sanitizing. Anything else that looks like a tag (e.g. a
@@ -93,11 +98,23 @@ export const griffeGenerator: ApiDocsGenerator = {
     repoDir,
     outDir,
     sourceUrl,
+    version,
     config,
     verbose,
   }: GenerateContext): Promise<void> {
     const doc = config as unknown as GriffeConfig
-    const cwd = doc.projectDir ? join(repoDir, doc.projectDir) : repoDir
+    const fromSource = Boolean(doc.projectDir || doc.srcPaths?.length)
+    if (doc.index && fromSource) {
+      throw new Error(
+        `${name}: a griffe entry takes either "index" or "projectDir"/"srcPaths", not both`
+      )
+    }
+    if (!doc.index && !fromSource) {
+      throw new Error(`${name}: a griffe entry needs "srcPaths" or "index"`)
+    }
+    if (doc.index && !version) {
+      throw new Error(`${name}: "index" needs a "version" on the repo entry`)
+    }
     mkdirSync(outDir, { recursive: true })
 
     // Clear stale generated markdown, but leave any other files in place.
@@ -105,14 +122,44 @@ export const griffeGenerator: ApiDocsGenerator = {
       if (entry.endsWith('.md')) rmSync(join(outDir, entry))
     }
 
-    console.log(`\n⚙ griffe: ${name} -> ${outDir}`)
+    const dist = `${name}==${version}`
+    console.log(`\n⚙ griffe: ${doc.index ? dist : name} -> ${outDir}`)
     const scratch = mkdtempSync(join(tmpdir(), 'griffe-'))
     const dumpFile = join(scratch, 'api.json')
+    const site = join(scratch, 'site')
     try {
+      // A published wheel is prebuilt, so it needs no compiler or native deps.
+      if (doc.index) {
+        await run(
+          'uv',
+          ['pip', 'install', '--index', doc.index, '--target', site, dist],
+          scratch,
+          !verbose
+        )
+      }
+
+      const source = doc.index
+        ? {
+            cwd: scratch,
+            // Stop uv syncing a project in the cwd: the point of installing
+            // from an index is that nothing gets built.
+            uvFlags: ['--no-project'],
+            targets: ['-s', site, name],
+            // Dump filepaths are absolute; `path` is taken relative to this.
+            baseDir: site,
+          }
+        : {
+            cwd: doc.projectDir ? join(repoDir, doc.projectDir) : repoDir,
+            uvFlags: [],
+            targets: doc.srcPaths ?? [],
+            baseDir: repoDir,
+          }
+
       await run(
         'uv',
         [
           'run',
+          ...source.uvFlags,
           '--with',
           'griffe',
           'griffe',
@@ -123,9 +170,9 @@ export const griffeGenerator: ApiDocsGenerator = {
           // no longer match a signature.
           '--docstyle',
           'google',
-          ...(doc.srcPaths ?? []),
+          ...source.targets,
         ],
-        cwd,
+        source.cwd,
         !verbose
       )
 
@@ -141,12 +188,14 @@ export const griffeGenerator: ApiDocsGenerator = {
           modules.push({
             node,
             name,
-            path: relative(repoDir, resolve(node.filepath)),
+            path: relative(source.baseDir, resolve(node.filepath)),
           })
         }
       }
 
-      const pages = renderPages(modules, sourceUrl)
+      // An installed wheel has no path in the repo, so source links are
+      // dropped rather than pointing at a file that is not there.
+      const pages = renderPages(modules, doc.index ? '' : sourceUrl)
       for (const page of pages) {
         writeFileSync(
           join(outDir, `${page.name}.md`),
@@ -160,7 +209,7 @@ export const griffeGenerator: ApiDocsGenerator = {
       const skipped = modules.length - modulePages
       if (pages.length === 0) {
         throw new Error(
-          `griffe produced no pages for ${name} — check "srcPaths" in the manifest`
+          `griffe produced no pages for ${name} — check "${doc.index ? 'index' : 'srcPaths'}" in the manifest`
         )
       }
       console.log(

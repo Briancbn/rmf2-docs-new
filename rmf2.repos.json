@@ -3,12 +3,17 @@
     "name": "vda5050_core",
     "url": "https://github.com/ros-industrial/vda5050_core.git",
     "type": "git",
-    "version": "develop",
+    "version": "0.1.0",
     "docs": [
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
         "outDir": "./docs/references/vda5050_core/cpp"
+      },
+      {
+        "type": "griffe",
+        "index": "https://pypi.org/simple",
+        "outDir": "./docs/references/vda5050_core/python"
       }
     ]
   },
@@ -16,12 +21,17 @@
     "name": "rmf2_scheduler",
     "url": "https://github.com/ros-industrial/rmf2_scheduler.git",
     "type": "git",
-    "version": "main",
+    "version": "0.3.0rc1",
     "docs": [
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
         "outDir": "./docs/references/rmf2_scheduler/cpp"
+      },
+      {
+        "type": "griffe",
+        "index": "https://pypi.org/simple",
+        "outDir": "./docs/references/rmf2_scheduler/python"
       }
     ]
   },

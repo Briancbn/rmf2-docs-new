@@ -10,6 +10,8 @@ export interface GenerateContext {
   outDir: string
   // GitHub "blob" base URL used to link source locations.
   sourceUrl: string
+  // Version pinned in the manifest, may be used to pin an index install.
+  version?: string
   // The docs entry being generated.
   config: DocsConfig
   // Show underlying tool output (doxygen/moxygen) instead of suppressing it.

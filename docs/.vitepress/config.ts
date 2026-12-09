@@ -103,6 +103,24 @@ export default withMermaid(
                     path.resolve(__dirname, '../references/vda5050_core/cpp')
                   ),
                 },
+                {
+                  text: 'Python',
+                  collapsed: true,
+                  base: '/references/vda5050_core/python/',
+                  link: 'index.md',
+                  items: await generateSidebar(
+                    path.resolve(
+                      __dirname,
+                      '../references/vda5050_core/python'
+                    ),
+                    {
+                      separator: '.',
+                      fromFilename: true,
+                      groupDepth: Infinity,
+                      maxDepth: 4,
+                    }
+                  ),
+                },
               ],
             },
             {
@@ -160,6 +178,24 @@ export default withMermaid(
                   link: 'index.md',
                   items: await generateSidebar(
                     path.resolve(__dirname, '../references/rmf2_scheduler/cpp')
+                  ),
+                },
+                {
+                  text: 'Python',
+                  collapsed: true,
+                  base: '/references/rmf2_scheduler/python/',
+                  link: 'index.md',
+                  items: await generateSidebar(
+                    path.resolve(
+                      __dirname,
+                      '../references/rmf2_scheduler/python'
+                    ),
+                    {
+                      separator: '.',
+                      fromFilename: true,
+                      groupDepth: Infinity,
+                      maxDepth: 4,
+                    }
                   ),
                 },
               ],

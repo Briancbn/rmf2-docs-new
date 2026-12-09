@@ -14,6 +14,7 @@ export async function runGenerator(
   repoDir: string,
   docsConfig: DocsConfig,
   sourceUrl: string,
+  version?: string,
   verbose: boolean = false
 ): Promise<void> {
   const generator = GENERATORS.get(docsConfig.type)
@@ -30,6 +31,7 @@ export async function runGenerator(
     repoDir,
     outDir,
     sourceUrl,
+    version,
     config: docsConfig,
     verbose,
   })

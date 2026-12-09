@@ -63,6 +63,9 @@ const badgeFor = (kind: string): string | undefined =>
     : kind
 
 function definedIn(sourceUrl: string, path: string, lineno?: number): string {
+  // No source URL means the package came from an index: an installed wheel has
+  // no path in the repo to link to, so the line is left out.
+  if (!sourceUrl) return ''
   const anchor = lineno ? `#L${lineno}` : ''
   const label = lineno ? `${path}:${lineno}` : path
   return `Defined in [${label}](${sourceUrl}/${path}${anchor})`

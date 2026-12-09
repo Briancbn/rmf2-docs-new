@@ -50,6 +50,7 @@ export async function generateApiDocs(
           join(outDir, repo.name),
           docsConfig,
           sourceUrlBase(repo.url, repo.version),
+          repo.version,
           verbose
         )
       } catch (err) {
