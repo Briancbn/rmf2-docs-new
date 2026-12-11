@@ -93,17 +93,28 @@ docs/
 ├── guide/                     # guides
 │   ├── <page-name>.md         # individual guide pages
 │   └── ...
-├── references/                # API references
-│   └── ...
+├── <module>/                  # one per module, e.g. res_mapf/
+│   ├── services/              # the running service
+│   ├── library/               # the library it ships
+│   └── references/            # generated API references, gitignored
+│       └── <language>/        # written by `pnpm docs:generate-api`
 └── .vitepress/
     ├── theme/                 # theme config, CSS overrides
     └── config.ts              # nav, sidebar, search
 ```
+
+Every module is a top-level nav entry whose sidebar holds **Services**, **Library** and
+**API References**. The last of those is the generated tree: `pnpm docs:generate-api`
+writes it to the `outDir` given in `rmf2.repos.json`, so a module keeps its API
+reference next to its own pages. Adding a language means adding it in two places —
+`outDir` in the manifest, and an entry under that module's `API References` in
+`config.ts`, where its `generateSidebar` call carries the grouping options for that
+language alone.
 
 ## Editing tips
 
 - **Add a page:** create a `.md` file, then add it to the `sidebar` (and `nav` if
   top-level) in `docs/.vitepress/config.ts`.
 - **Internal links** use root-absolute paths without the `.md` extension, e.g.
-  `[MAPF](/guide/mapf)`.
+  `[RES MAPF](/res_mapf/services/overview)`.
 - **Callouts:** `::: tip` / `::: warning` / `::: danger` blocks are supported.

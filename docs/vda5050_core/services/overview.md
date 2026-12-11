@@ -144,5 +144,5 @@ If robots never move, confirm the bridge and the AGV/sim can both reach
 
 ## API reference
 
-- [C++ API reference](/references/vda5050_core/cpp/index.md)
-- [Python API reference](/references/vda5050_core/python/index.md)
+- [C++ API reference](/vda5050_core/references/cpp/index.md)
+- [Python API reference](/vda5050_core/references/python/index.md)

@@ -8,12 +8,12 @@
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
-        "outDir": "./docs/references/vda5050_core/cpp"
+        "outDir": "./docs/vda5050_core/references/cpp"
       },
       {
         "type": "griffe",
         "index": "https://pypi.org/simple",
-        "outDir": "./docs/references/vda5050_core/python"
+        "outDir": "./docs/vda5050_core/references/python"
       }
     ]
   },
@@ -26,12 +26,12 @@
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
-        "outDir": "./docs/references/rmf2_scheduler/cpp"
+        "outDir": "./docs/rmf2_scheduler/references/cpp"
       },
       {
         "type": "griffe",
         "index": "https://pypi.org/simple",
-        "outDir": "./docs/references/rmf2_scheduler/python"
+        "outDir": "./docs/rmf2_scheduler/references/python"
       }
     ]
   },
@@ -50,7 +50,7 @@
           "res_plan_server",
           "res_pybullet"
         ],
-        "outDir": "./docs/references/res_mapf/python"
+        "outDir": "./docs/res_mapf/references/python"
       }
     ]
   },
@@ -63,7 +63,7 @@
       {
         "type": "rustdoc",
         "crateName": "rmf2_task_orchestrator",
-        "outDir": "./docs/references/rmf2_task_orchestrator/rust"
+        "outDir": "./docs/rmf2_task_orchestrator/references/rust"
       }
     ]
   }

@@ -12,7 +12,7 @@
 //     "type": "git",
 //     "version": "main",
 //     "docs": [
-//       { "type": "doxygen", "xmlPath": "docs/api/xml", "outDir": "./docs/references/foo/cpp" }
+//       { "type": "doxygen", "xmlPath": "docs/api/xml", "outDir": "./docs/foo/references/cpp" }
 //     ]
 //   }]
 //

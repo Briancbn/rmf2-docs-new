@@ -179,4 +179,4 @@ See `.env` in the `mapf_unified_repo` for the full list.
 
 ## API reference
 
-- [Python API reference](/references/res_mapf/python/index.md)
+- [Python API reference](/res_mapf/references/python/index.md)

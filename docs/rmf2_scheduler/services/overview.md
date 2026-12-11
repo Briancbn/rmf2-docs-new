@@ -232,5 +232,5 @@ output follows the [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 
 ## API reference
 
-- [C++ API reference](/references/rmf2_scheduler/cpp/index.md)
-- [Python API reference](/references/rmf2_scheduler/python/index.md)
+- [C++ API reference](/rmf2_scheduler/references/cpp/index.md)
+- [Python API reference](/rmf2_scheduler/references/python/index.md)

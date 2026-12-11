@@ -327,4 +327,4 @@ curl -sf http://localhost:2727/health_check && echo "orchestrator up"
 
 ## API reference
 
-- [Rust API reference](/references/rmf2_task_orchestrator/rust/index.md)
+- [Rust API reference](/rmf2_task_orchestrator/references/rust/index.md)

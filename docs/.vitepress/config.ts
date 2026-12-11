@@ -74,7 +74,6 @@ export default withMermaid(
         { text: 'Guide', link: '/guide/what-is-rmf2' },
         ...moduleNavLinks,
         moduleNavDropdown,
-        { text: 'References', link: '/references/overview' },
         {
           text: process.env.VITE_DOCS_VERSION ?? 'latest',
           items: [
@@ -109,145 +108,207 @@ export default withMermaid(
               { text: 'Create a workflow', link: '/guide/create-workflow' },
             ],
           },
-          { text: 'Config & API References', link: '/references/overview' },
         ],
 
-        // One sidebar per module section, e.g. `/res_mapf/` -> "Services" and
-        // "Library", each listing its own pages. Grows as pages are added.
-        ...Object.fromEntries(
-          modules.map(({ dir }) => [
-            `/${dir}/`,
-            [
+        // One sidebar per module section: "Services", "Library" and, where
+        // `pnpm docs:generate-api` has written one, "API References" — a
+        // collapsed entry per language, holding the tree `generateSidebar`
+        // builds from the generated pages in `<module>/references/<language>/`
+        // (see `outDir` in `rmf2.repos.json`). Every call carries its own
+        // options, so one language's grouping can be tuned without touching the
+        // others: Python names have no separator inside a segment, so they nest
+        // on `.` and come from the filename, while C++ and Rust both use `::`,
+        // which is the default. `maxDepth` is the nesting left after the
+        // "API References" > "<language>" wrappers — the theme silently drops
+        // anything deeper. `link` is `index.md` rather than a bare `index` so
+        // VitePress normalizes it to `<language>/` and marks the entry active on
+        // that landing page.
+        '/unreal_engine/': [
+          {
+            text: 'Services',
+            items: [
+              { text: 'Overview', link: '/unreal_engine/services/overview' },
+            ],
+          },
+          {
+            text: 'Library',
+            items: [
+              { text: 'Overview', link: '/unreal_engine/library/overview' },
+            ],
+          },
+        ],
+
+        '/vda5050_core/': [
+          {
+            text: 'Services',
+            items: [
+              { text: 'Overview', link: '/vda5050_core/services/overview' },
+            ],
+          },
+          {
+            text: 'Library',
+            items: [
+              { text: 'Overview', link: '/vda5050_core/library/overview' },
+            ],
+          },
+          {
+            text: 'API References',
+            items: [
               {
-                text: 'Services',
-                items: [{ text: 'Overview', link: moduleLink(dir) }],
+                text: 'C++',
+                collapsed: true,
+                base: '/vda5050_core/references/cpp/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(__dirname, '../vda5050_core/references/cpp')
+                ),
               },
               {
-                text: 'Library',
-                items: [{ text: 'Overview', link: `/${dir}/library/overview` }],
+                text: 'Python',
+                collapsed: true,
+                base: '/vda5050_core/references/python/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(__dirname, '../vda5050_core/references/python'),
+                  {
+                    separator: '.',
+                    fromFilename: true,
+                    groupDepth: Infinity,
+                    maxDepth: 4,
+                  }
+                ),
               },
             ],
-          ])
-        ),
+          },
+        ],
 
-        '/references': {
-          base: '/references/',
-          items: [
-            { text: 'Overview', link: 'overview' },
-            {
-              text: 'VDA5050 Core',
-              items: [
-                {
-                  text: 'C++',
-                  collapsed: true,
-                  base: '/references/vda5050_core/cpp/',
-                  // `.md` so VitePress normalizes the link to `.../cpp/` and
-                  // marks the item active on the index page (a bare `index`
-                  // stays `.../cpp/index` and never matches).
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(__dirname, '../references/vda5050_core/cpp')
+        '/res_mapf/': [
+          {
+            text: 'Services',
+            items: [{ text: 'Overview', link: '/res_mapf/services/overview' }],
+          },
+          {
+            text: 'Library',
+            items: [{ text: 'Overview', link: '/res_mapf/library/overview' }],
+          },
+          {
+            text: 'API References',
+            items: [
+              {
+                text: 'Python',
+                collapsed: true,
+                base: '/res_mapf/references/python/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(__dirname, '../res_mapf/references/python'),
+                  {
+                    separator: '.',
+                    fromFilename: true,
+                    groupDepth: Infinity,
+                    maxDepth: 4,
+                  }
+                ),
+              },
+            ],
+          },
+        ],
+
+        '/rmf2_task_orchestrator/': [
+          {
+            text: 'Services',
+            items: [
+              {
+                text: 'Overview',
+                link: '/rmf2_task_orchestrator/services/overview',
+              },
+            ],
+          },
+          {
+            text: 'Library',
+            items: [
+              {
+                text: 'Overview',
+                link: '/rmf2_task_orchestrator/library/overview',
+              },
+            ],
+          },
+          {
+            text: 'API References',
+            items: [
+              {
+                text: 'Rust',
+                collapsed: true,
+                base: '/rmf2_task_orchestrator/references/rust/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(
+                    __dirname,
+                    '../rmf2_task_orchestrator/references/rust'
                   ),
-                },
-                {
-                  text: 'Python',
-                  collapsed: true,
-                  base: '/references/vda5050_core/python/',
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(
-                      __dirname,
-                      '../references/vda5050_core/python'
-                    ),
-                    {
-                      separator: '.',
-                      fromFilename: true,
-                      groupDepth: Infinity,
-                      maxDepth: 4,
-                    }
+                  { maxDepth: 4 }
+                ),
+              },
+            ],
+          },
+        ],
+
+        '/rmf2_scheduler/': [
+          {
+            text: 'Services',
+            items: [
+              { text: 'Overview', link: '/rmf2_scheduler/services/overview' },
+            ],
+          },
+          {
+            text: 'Library',
+            items: [
+              { text: 'Overview', link: '/rmf2_scheduler/library/overview' },
+            ],
+          },
+          {
+            text: 'API References',
+            items: [
+              {
+                text: 'C++',
+                collapsed: true,
+                base: '/rmf2_scheduler/references/cpp/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(__dirname, '../rmf2_scheduler/references/cpp')
+                ),
+              },
+              {
+                text: 'Python',
+                collapsed: true,
+                base: '/rmf2_scheduler/references/python/',
+                link: 'index.md',
+                items: await generateSidebar(
+                  path.resolve(
+                    __dirname,
+                    '../rmf2_scheduler/references/python'
                   ),
-                },
-              ],
-            },
-            {
-              text: 'RES MAPF',
-              items: [
-                {
-                  text: 'Python',
-                  collapsed: true,
-                  base: '/references/res_mapf/python/',
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(__dirname, '../references/res_mapf/python'),
-                    // Full module-tree nesting (Python names have no separator
-                    // inside a segment, unlike C++ template args), bounded by
-                    // the levels left after the "RES MAPF" > "Python" wrappers
-                    // — the theme silently drops anything deeper.
-                    {
-                      separator: '.',
-                      fromFilename: true,
-                      groupDepth: Infinity,
-                      maxDepth: 4,
-                    }
-                  ),
-                },
-              ],
-            },
-            {
-              text: 'Task Orchestrator',
-              items: [
-                {
-                  text: 'Rust',
-                  collapsed: true,
-                  base: '/references/rmf2_task_orchestrator/rust/',
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(
-                      __dirname,
-                      '../references/rmf2_task_orchestrator/rust'
-                    ),
-                    // Rust paths use `::` like C++, so the default grouping
-                    // applies; bounded by the levels left after the
-                    // "Task Orchestrator" > "Rust" wrappers.
-                    { maxDepth: 4 }
-                  ),
-                },
-              ],
-            },
-            {
-              text: 'Scheduler',
-              items: [
-                {
-                  text: 'C++',
-                  collapsed: true,
-                  base: '/references/rmf2_scheduler/cpp/',
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(__dirname, '../references/rmf2_scheduler/cpp')
-                  ),
-                },
-                {
-                  text: 'Python',
-                  collapsed: true,
-                  base: '/references/rmf2_scheduler/python/',
-                  link: 'index.md',
-                  items: await generateSidebar(
-                    path.resolve(
-                      __dirname,
-                      '../references/rmf2_scheduler/python'
-                    ),
-                    {
-                      separator: '.',
-                      fromFilename: true,
-                      groupDepth: Infinity,
-                      maxDepth: 4,
-                    }
-                  ),
-                },
-              ],
-            },
-          ],
-        },
+                  {
+                    separator: '.',
+                    fromFilename: true,
+                    groupDepth: Infinity,
+                    maxDepth: 4,
+                  }
+                ),
+              },
+            ],
+          },
+        ],
+
+        '/rmf2_ui/': [
+          {
+            text: 'Services',
+            items: [{ text: 'Overview', link: '/rmf2_ui/services/overview' }],
+          },
+          {
+            text: 'Library',
+            items: [{ text: 'Overview', link: '/rmf2_ui/library/overview' }],
+          },
+        ],
       },
 
       footer: {
