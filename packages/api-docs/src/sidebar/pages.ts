@@ -15,8 +15,13 @@ async function pageTitle(filePath: string, filename: string): Promise<string> {
   const content = await readFile(filePath, 'utf8')
   const heading = content.match(/^#\s+(.+)$/m)
   if (heading) {
-    // Drop a trailing `{#anchor}` tag (page headings carry one inline).
-    return heading[1].replace(/\s*\{#[^}]*\}\s*$/, '').trim()
+    // Drop a trailing `{#anchor}` tag (page headings carry one inline) and any
+    // inline-code backticks, which a hand-written heading such as "Design
+    // Document for `pkg::mod`" would otherwise show literally in the sidebar.
+    return heading[1]
+      .replace(/\s*\{#[^}]*\}\s*$/, '')
+      .replaceAll('`', '')
+      .trim()
   }
   return removeExtension(filename).replaceAll('-', '::')
 }

@@ -6,6 +6,11 @@
     "version": "0.1.0",
     "docs": [
       {
+        "type": "markdown",
+        "outDir": "./docs/vda5050_core/library",
+        "excludeSections": ["Content", "Contents", "Table of Contents"]
+      },
+      {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
         "outDir": "./docs/vda5050_core/references/cpp"
@@ -24,6 +29,10 @@
     "version": "0.3.0rc1",
     "docs": [
       {
+        "type": "markdown",
+        "outDir": "./docs/rmf2_scheduler/library"
+      },
+      {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
         "outDir": "./docs/rmf2_scheduler/references/cpp"
@@ -41,6 +50,11 @@
     "type": "git",
     "version": "main",
     "docs": [
+      {
+        "type": "markdown",
+        "outDir": "./docs/res_mapf/library",
+        "excludeSections": ["Table of Contents"]
+      },
       {
         "type": "griffe",
         "projectDir": "res_mapf",
@@ -61,9 +75,39 @@
     "version": "main",
     "docs": [
       {
+        "type": "markdown",
+        "outDir": "./docs/rmf2_task_orchestrator/library"
+      },
+      {
         "type": "rustdoc",
         "crateName": "rmf2_task_orchestrator",
         "outDir": "./docs/rmf2_task_orchestrator/references/rust"
+      }
+    ]
+  },
+  {
+    "name": "rmf2-unreal",
+    "url": "https://github.com/ros-industrial/rmf2-unreal.git",
+    "type": "git",
+    "version": "main",
+    "docs": [
+      {
+        "type": "markdown",
+        "docsDir": "Documentation",
+        "outDir": "./docs/unreal_engine/library"
+      }
+    ]
+  },
+  {
+    "name": "rmf2-ui",
+    "url": "https://github.com/ros-industrial/rmf2-ui.git",
+    "type": "git",
+    "version": "main",
+    "docs": [
+      {
+        "type": "markdown",
+        "outDir": "./docs/rmf2_ui/library",
+        "excludeSections": ["Content"]
       }
     ]
   }

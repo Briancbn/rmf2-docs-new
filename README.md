@@ -94,22 +94,52 @@ docs/
 │   ├── <page-name>.md         # individual guide pages
 │   └── ...
 ├── <module>/                  # one per module, e.g. res_mapf/
-│   ├── services/              # the running service
-│   ├── library/               # the library it ships
+│   ├── services/              # the running service (hand-written)
+│   ├── library/               # the repo's own README and docs/, gitignored
 │   └── references/            # generated API references, gitignored
-│       └── <language>/        # written by `pnpm docs:generate-api`
+│       └── <language>/        # both written by `pnpm docs:generate-api`
 └── .vitepress/
     ├── theme/                 # theme config, CSS overrides
     └── config.ts              # nav, sidebar, search
 ```
 
 Every module is a top-level nav entry whose sidebar holds **Services**, **Library** and
-**API References**. The last of those is the generated tree: `pnpm docs:generate-api`
-writes it to the `outDir` given in `rmf2.repos.json`, so a module keeps its API
-reference next to its own pages. Adding a language means adding it in two places —
-`outDir` in the manifest, and an entry under that module's `API References` in
-`config.ts`, where its `generateSidebar` call carries the grouping options for that
-language alone.
+**API References**. Only **Services** is written by hand here; the other two come from
+the module's own repo, generated into the `outDir` each entry in `rmf2.repos.json`
+names, so a module keeps all of its documentation in one place:
+
+| Manifest `type`                  | Writes                                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `markdown`                       | **Library** — the repo's `README.md` as the section's overview, plus the folder of pages named by `docsDir` (`docs` by default; `rmf2-unreal` uses `Documentation`) |
+| `doxygen` / `griffe` / `rustdoc` | **API References** — one tree per language                                                                                                                          |
+
+The `markdown` generator also translates what GitHub renders but VitePress does not:
+`> [!NOTE]` and friends become `:::` containers, links to files left behind in the repo
+become links to GitHub at the pinned version, referenced images are copied in, and
+syntax Vue would execute is escaped. It needs no toolchain — unlike the API generators,
+the markdown is already the source.
+
+Sections that only earn their place on GitHub can be left out with
+`excludeSections`, which takes heading titles and drops each one along with
+everything under it, nested subsections included:
+
+```json
+{
+  "type": "markdown",
+  "outDir": "./docs/vda5050_core/library",
+  "excludeSections": ["Content", "Contents", "Table of Contents"]
+}
+```
+
+A hand-written table of contents is the usual case — VitePress builds the page's
+outline itself, so keeping one would show the same links twice. Matching ignores case
+and backticks but is otherwise exact, so list every spelling a repo uses; a title that
+matches nothing is reported rather than passed over, since that means it is still on
+the page.
+
+Adding a language means adding it in two places: `outDir` in the manifest, and an entry
+under that module's `API References` in `config.ts`, where its `generateSidebar` call
+carries the grouping options for that language alone.
 
 ## Editing tips
 

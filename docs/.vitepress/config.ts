@@ -110,6 +110,15 @@ export default withMermaid(
           },
         ],
 
+        // "Library" holds the repo's own prose: `pnpm docs:generate-api` writes
+        // its README to `<module>/library/index.md` and the rest of its pages
+        // beside it (the folder each repo keeps them in is `docsDir` in the
+        // manifest), so they are listed from disk rather than named here. `separator` is a newline — the one thing a heading cannot
+        // contain — because these titles are prose, and the default `::` would
+        // split a heading like "vda5050_core::execution" into nested groups.
+        // A module added without a repo in the manifest would need a
+        // hand-written overview here instead.
+        //
         // One sidebar per module section: "Services", "Library" and, where
         // `pnpm docs:generate-api` has written one, "API References" — a
         // collapsed entry per language, holding the tree `generateSidebar`
@@ -132,8 +141,13 @@ export default withMermaid(
           },
           {
             text: 'Library',
+            base: '/unreal_engine/library/',
             items: [
-              { text: 'Overview', link: '/unreal_engine/library/overview' },
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../unreal_engine/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
             ],
           },
         ],
@@ -147,8 +161,13 @@ export default withMermaid(
           },
           {
             text: 'Library',
+            base: '/vda5050_core/library/',
             items: [
-              { text: 'Overview', link: '/vda5050_core/library/overview' },
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../vda5050_core/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
             ],
           },
           {
@@ -189,7 +208,14 @@ export default withMermaid(
           },
           {
             text: 'Library',
-            items: [{ text: 'Overview', link: '/res_mapf/library/overview' }],
+            base: '/res_mapf/library/',
+            items: [
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../res_mapf/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
+            ],
           },
           {
             text: 'API References',
@@ -225,11 +251,13 @@ export default withMermaid(
           },
           {
             text: 'Library',
+            base: '/rmf2_task_orchestrator/library/',
             items: [
-              {
-                text: 'Overview',
-                link: '/rmf2_task_orchestrator/library/overview',
-              },
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../rmf2_task_orchestrator/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
             ],
           },
           {
@@ -261,8 +289,13 @@ export default withMermaid(
           },
           {
             text: 'Library',
+            base: '/rmf2_scheduler/library/',
             items: [
-              { text: 'Overview', link: '/rmf2_scheduler/library/overview' },
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../rmf2_scheduler/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
             ],
           },
           {
@@ -306,7 +339,14 @@ export default withMermaid(
           },
           {
             text: 'Library',
-            items: [{ text: 'Overview', link: '/rmf2_ui/library/overview' }],
+            base: '/rmf2_ui/library/',
+            items: [
+              { text: 'Overview', link: 'index.md' },
+              ...(await generateSidebar(
+                path.resolve(__dirname, '../rmf2_ui/library'),
+                { separator: '\n', groupDepth: 1 }
+              )),
+            ],
           },
         ],
       },

@@ -1,0 +1,4 @@
+# Written by `pnpm docs:generate-api` from the repo's README and docs/ folder
+# (the `markdown` entry in rmf2.repos.json), so none of it is checked in.
+*
+!.gitignore
