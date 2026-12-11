@@ -34,7 +34,12 @@ export default withMermaid(
     ],
     themeConfig: {
       // https://vitepress.dev/reference/default-theme-config
-      siteTitle: 'RMF Industrial',
+      logo: {
+        light: '/icons/rmfi-logo-light.svg',
+        dark: '/icons/rmfi-logo-dark.svg',
+        alt: 'RMF Industrial',
+      },
+      siteTitle: false,
       nav: [
         { text: 'Guide', link: '/guide/what-is-rmf2' },
         { text: 'References', link: '/references/overview' },

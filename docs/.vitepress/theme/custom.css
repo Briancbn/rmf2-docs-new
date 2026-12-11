@@ -35,3 +35,9 @@
     transform: translateY(16%) !important;
   }
 }
+
+/* ---------------- Nav bar logo ---------------- */
+/* Logo size */
+:root {
+  --vp-nav-logo-height: 16px;
+}
