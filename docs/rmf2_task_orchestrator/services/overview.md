@@ -1,20 +1,40 @@
 # Task Orchestrator
 
-**Repo:** `rmf2_task_orchestrator` · **Image:** `rmf2_task_orchestrator:latest` · **Container:** `task_orchestrator`
+**Repo:** [`ros-industrial/rmf2_task_orchestrator`](https://github.com/ros-industrial/rmf2_task_orchestrator)
 
-A Rust workflow-execution engine built on [open-rmf crossflow](https://github.com/open-rmf/crossflow). It receives task schedules over
-AMQP, executes workflow diagrams, and coordinates robots via AMQP / MQTT.
+A Rust workflow executor for multi-robot task coordination, built on
+[Bevy ECS](https://bevy.org/learn/quick-start/getting-started/ecs/) and
+[Open-RMF Crossflow](https://github.com/open-rmf/crossflow).
+It receives task schedules over AMQP, executes workflow diagrams, and coordinates robots
+via AMQP / MQTT.
+
+**Image:** `rmf2_task_orchestrator:latest` · **Container:** `task_orchestrator`
 
 ![Task Orchestrator coordinating multi-robot execution in the warehouse simulation](/demo/task-orchestrator-overview.gif)
 
-## What problem it solves
+## What it is
 
-A real warehouse job is rarely a single move: it's "pick at A, then drop at B", "send
+A real warehouse job is rarely a single move: it is "pick at A, then drop at B", "send
 three robots in parallel and wait for all of them", with pauses, retries and ordering
 constraints. **The orchestrator turns a declarative workflow diagram into coordinated,
-monitored, multi-robot execution** — fanning work out across robots, calling MAPF/robot
-services in the right order, and reporting status back. It's the layer between
-"high-level task" and "individual robot actions".
+monitored, multi-robot execution** — fanning work out across robots, calling MAPF and
+robot services in the right order, and reporting status back.
+
+It is the layer between a _high-level task_ and _individual robot actions_.
+
+## Tasks
+
+A few related concepts show up across the system — worth pinning down:
+
+| Term                 | What it is                                                                                                                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TaskRequest**      | A single requested action on an asset (e.g. `liftrack`, `depalletize`). See the [simulation TaskRequest format](/unreal_engine/services/overview#control-a-device-task-request-via-mqtt). |
+| **Schedule**         | A wrapper carrying a **workflow diagram** (`{ id, type: "Schedule", payload: <diagram> }`) published to the AMQP `@RECEIVE@` exchange.                                                    |
+| **Workflow diagram** | A Crossflow graph of operations (fork / nodes / join). Samples in `workflow_executor/diagrams/`.                                                                                          |
+| **TaskStatus**       | Progress/completion messages emitted as the workflow runs.                                                                                                                                |
+
+In short: a **Schedule** carries a **workflow diagram** that the orchestrator executes,
+which in turn issues **TaskRequests** to robots/services and reports **TaskStatus** back.
 
 ## Internal crates
 
@@ -23,20 +43,6 @@ services in the right order, and reporting status back. It's the layer between
 | `rmf2_task_orchestrator` | Main binary — HTTP server on port `2727` |
 | `workflow_executor`      | Crossflow-based workflow engine          |
 | `amqp`                   | AMQP client for RabbitMQ communication   |
-
-## Tasks
-
-A few related concepts show up across the system — worth pinning down:
-
-| Term                 | What it is                                                                                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TaskRequest**      | A single requested action on an asset (e.g. `liftrack`, `depalletize`). See the [Simulation TaskRequest format](/guide/simulation#message-format). |
-| **Schedule**         | A wrapper carrying a **workflow diagram** (`{ id, type: "Schedule", payload: <diagram> }`) published to the AMQP `@RECEIVE@` exchange.             |
-| **Workflow diagram** | A Crossflow graph of operations (fork / nodes / join). Samples in `workflow_executor/diagrams/`.                                                   |
-| **TaskStatus**       | Progress/completion messages emitted as the workflow runs.                                                                                         |
-
-In short: a **Schedule** carries a **workflow diagram** that the orchestrator executes,
-which in turn issues **TaskRequests** to robots/services and reports **TaskStatus** back.
 
 ## Role in the system
 
@@ -318,3 +324,7 @@ before running.
 docker logs task_orchestrator --tail 50
 curl -sf http://localhost:2727/health_check && echo "orchestrator up"
 ```
+
+## API reference
+
+- [Rust API reference](/references/rmf2_task_orchestrator/rust/index.md)

@@ -41,3 +41,51 @@
 :root {
   --vp-nav-logo-height: 16px;
 }
+/* ---------------- Navbar: collapse the module links when they don't fit ----------------
+ * The navbar carries six module sections next to Guide and References, which is
+ * more than a narrow window can show. `components/NavModulesFit.vue` measures
+ * the bar and sets `nav-modules-compact` on <html> when the links would spill
+ * over the site title; the rules below then swap them for the single "Modules"
+ * dropdown, so nothing becomes unreachable. `nav-modules-measured` marks that
+ * the measurement has run — until then a viewport media query stands in, so a
+ * narrow window never paints an overflowing bar.
+ *
+ * The marker spans come from `nav` in config.ts.
+ */
+
+/* The dropdown stands in for the inline links: never show both. */
+.VPNavBarMenu .VPNavBarMenuGroup:has(.nav-modules-label) {
+  display: none;
+}
+
+/* Measured: collapse only when the links really don't fit. */
+html.nav-modules-compact .VPNavBarMenu > a:has(.nav-module) {
+  display: none;
+}
+
+html.nav-modules-compact
+  .VPNavBarMenu
+  .VPNavBarMenuGroup:has(.nav-modules-label) {
+  display: block;
+}
+
+/* Before the first measurement, and with JavaScript off. The real crossover
+ * sits near 1440px on a page with a sidebar, and near 1300px without one, so
+ * this guesses the narrower side: a window that was going to collapse anyway
+ * never paints an overflowing bar. */
+@media (max-width: 1439px) {
+  html:not(.nav-modules-measured) .VPNavBarMenu > a:has(.nav-module) {
+    display: none;
+  }
+
+  html:not(.nav-modules-measured)
+    .VPNavBarMenu
+    .VPNavBarMenuGroup:has(.nav-modules-label) {
+    display: block;
+  }
+}
+
+/* The hamburger menu has room to list the six on their own. */
+.VPNavScreenMenu .VPNavScreenMenuGroup:has(.nav-modules-label) {
+  display: none;
+}

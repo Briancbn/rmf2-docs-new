@@ -1,11 +1,33 @@
-# Simulation (UE5)
+# Unreal Engine
 
-The UE5 simulation spins up the **robot side** of the system:
+The **Unreal Engine 5 simulation** plays the robot side of RMF-Industrial, so the whole
+stack can run without hardware.
 
-- **AGVs** — the mobile robots, driven with **VDA5050** `order` messages.
+## What it is
+
+A packaged UE5 warehouse environment that simulates:
+
+- **AGVs** — mobile robots that accept **VDA5050** `order` messages and report `state`.
 - **Devices** — robotic arms, conveyors and racks, driven with `task_request` messages.
 
-You control all of it over **MQTT** on the broker at `localhost:1883`.
+Everything is controlled over **MQTT**, so the simulation is a drop-in stand-in for a
+real fleet: the modules above it talk to it exactly as they would talk to hardware.
+
+## Where it fits
+
+```mermaid
+flowchart LR
+  TO["Task Orchestrator"] --> MAPF["MAPF"] --> V["VDA5050"] --> SIM["Unreal Engine<br/>(the robots)"]
+  SIM -. state .-> V -. state .-> TO
+```
+
+It sits at the bottom of the stack: commands flow down into robot motion, and robot
+state flows back up to keep planning in sync.
+
+## Control surface
+
+You drive all of it from outside: the MQTT broker at `localhost:1883` is the only
+interface the simulation exposes.
 
 ```mermaid
 flowchart LR
@@ -263,6 +285,7 @@ Some issues we've identified so far and their potential solutions.
 ### UE5 simulation crashes immediately — `cannot create a Vulkan device`
 
 **Behavior:** The simulation exits right after launch with a message like:
+
 > `cannot create a vulkan device, try updating your video driver to a more recent version`
 
 This is a known issue on **Ubuntu 24.04**, which ships with an outdated Vulkan stack. Fix it with the steps below.
@@ -286,7 +309,7 @@ Then reboot or restart GDM:
 ```bash
 sudo systemctl restart gdm3
 #or
-sudo reboot 
+sudo reboot
 ```
 
 **Step 2 — Install Vulkan drivers**
@@ -295,21 +318,28 @@ sudo reboot
 sudo apt install libvulkan1 vulkan-tools mesa-vulkan-drivers
 ```
 
-
 ### UE5 crashes with `VK_ERROR_DEVICE_LOST`
 
 **Behavior:** The simulation crashes with:
+
 > `VulkanRHI::vkDeviceWaitIdle(Device) failed, VkResult=-4`
 > `error VK_ERROR_DEVICE_LOST`
 
 On laptops with both an Intel iGPU and an Nvidia GPU, UE5 may pick the wrong device or PRIME offload may misbehave. Force the Nvidia GPU when launching:
 
 ```bash
-__NV_PRIME_RENDER_OFFLOAD=1 
-__GLX_VENDOR_LIBRARY_NAME=nvidia 
+__NV_PRIME_RENDER_OFFLOAD=1
+__GLX_VENDOR_LIBRARY_NAME=nvidia
 ```
+
 Then try:
 
 ```bash
 ./RMF2_SIM.sh
 ```
+
+## Related
+
+- [Architecture](/guide/architecture) — how the modules fit together
+- [Getting Started](/guide/getting-started) — bringing up the full stack
+- [VDA5050 Core](/vda5050_core/services/overview) — the protocol the AGVs speak

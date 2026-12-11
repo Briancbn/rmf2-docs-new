@@ -1,31 +1,33 @@
-# UI
+# Web UI
 
-**Repo:** [`rmf2-ui`](https://github.com/ros-industrial/rmf2-ui)
+**Repo:** [`ros-industrial/rmf2-ui`](https://github.com/ros-industrial/rmf2-ui)
+
+React component library and sample web dashboard for RMF2.
 
 ::: warning Not part of the demo
-The UI is **not** included in the
-`ros_industrial_demo` stack.
-
-It will be added in a future release.
+The Web UI is **not** included in the `ros_industrial_demo` stack. It will be added in a
+future release.
 :::
 
-React Library and Sample Web Dashboard for RMF2
-
 <p>
-  <img src="/demo/desktop-light-schedule.png" alt="desktop-light-schedule" height="300"/>
+  <img src="/demo/desktop-light-schedule.png" alt="RMF2 dashboard — schedule view" height="300"/>
 </p>
 
-## Project Structure
+## What it is
 
-This project follows a `pnpm` [monorepo structure](https://pnpm.io/workspaces).
+The human-facing layer of RMF-Industrial: a set of reusable React components plus a
+sample dashboard built from them, for viewing schedules, fleet state and task progress.
+It is distributed as a `pnpm` monorepo so teams can either run the sample dashboard as
+is, or build their own front end from the `@rmf2-ui/*` packages.
 
-- **apps**: Example apps built using `@rmf2-ui` components
-  - **dashboard**: RMF2 sample dashboard
+## Project structure
 
-- **packages**: Packages here are generic functionality for RMF2 dashboard, all the packages here are prefixed with `@rmf2-ui`
-  - **chakra**: `@rmf2-ui/chakra` package. This package contains pre-built RMF2 React components using [Chakra UI](https://chakra-ui.com/)
-  - **client**: `@rmf2-ui/client` package. This package contains generated OpenAPI TS Client and some helper functions.
-  - **data**: `@rmf2-ui/data` package. This package contains basic TS and JS data structure used by all other packages.
+| Path              | Contents                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `apps/dashboard`  | The RMF2 sample dashboard                                                                 |
+| `packages/chakra` | `@rmf2-ui/chakra` — prebuilt RMF2 React components on [Chakra UI](https://chakra-ui.com/) |
+| `packages/client` | `@rmf2-ui/client` — generated OpenAPI TypeScript client and helpers                       |
+| `packages/data`   | `@rmf2-ui/data` — shared TS/JS data structures used by the other packages                 |
 
 ## Source Installation
 

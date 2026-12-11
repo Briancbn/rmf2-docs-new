@@ -1,17 +1,19 @@
-# MAPF (unified)
+# RES MAPF
 
-**Repo:** `mapf_unified_repo` · **Image:** `mapf_unified:latest` · **Container:** `mapf_unified`
+**Repo:** [`ros-industrial/res_mapf`](https://github.com/ros-industrial/res_mapf)
 
-Multi-Agent Path Finding. This is a single container that bundles six MAPF-related
-services (previously six separate containers) managed by **supervisord**.
+The **Robot Execution System (RES)** — coordination and robust execution of Multi-Agent
+Path Finding (MAPF) plans.
 
-## What problem it solves
+**Image:** `mapf_unified:latest` · **Container:** `mapf_unified`
+
+## What it is
 
 In a warehouse, many robots share the same aisles and intersections. If each robot plans
 its own route, they deadlock and collide. **MAPF plans time-coordinated, collision-free
-paths for the whole fleet at once** (ECBS solver), compiles them into an
-action-dependency graph the executor can drive, and exposes the map and live robot
-positions through Scorpio so planning always uses current state.
+paths for the whole fleet at once**; RES then takes that solution and executes it on
+real robots — preserving the dependencies between robot moves and replanning on the fly
+as robots receive new destinations.
 
 > In one line: _many robots, one floor, no collisions — and keep them moving._
 
@@ -98,6 +100,17 @@ between them. It is shared by two consumers: `mapf_solver` reads it for path
 planning, and `fiware_map_server` publishes it to the context broker so that
 other services can query the current map.
 
+## Packages
+
+| Package              | Purpose                                  |
+| -------------------- | ---------------------------------------- |
+| `res_mapf_planning`  | MAPF solving and plan generation         |
+| `res_plan_execution` | Plan execution and robot controllers     |
+| `res_plan_server`    | Plan server coordinating agents          |
+| `res_pybullet`       | PyBullet simulation environment          |
+| `res_ros2`           | ROS 2 nodes (plan server, plan executor) |
+| `res_ros2_msgs`      | ROS 2 message definitions                |
+
 ## Services inside the container
 
 | Service                   | Port(s)                      | Purpose                            |
@@ -163,3 +176,7 @@ cd ~/ros_industrial_ws/ros_industrial_demo/test_scripts/mapf
 | `MAP_SERVER_PORT`     | `7073`                   | map server port      |
 
 See `.env` in the `mapf_unified_repo` for the full list.
+
+## API reference
+
+- [Python API reference](/references/res_mapf/python/index.md)

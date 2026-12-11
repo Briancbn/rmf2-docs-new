@@ -7,6 +7,36 @@ import {
 } from 'vitepress-plugin-group-icons'
 import { generateSidebar } from '@rmf2-docs/api-docs'
 
+// Top-level module sections, each a sibling of `Guide` in the nav. `dir` is the
+// directory under `docs/` holding that module's pages, split into a `services/`
+// and a `library/` subsection; each has only an `overview` so far.
+const modules = [
+  { text: 'Unreal Engine', dir: 'unreal_engine' },
+  { text: 'VDA5050 Core', dir: 'vda5050_core' },
+  { text: 'RES MAPF', dir: 'res_mapf' },
+  { text: 'Task Orchestrator', dir: 'rmf2_task_orchestrator' },
+  { text: 'Scheduler', dir: 'rmf2_scheduler' },
+  { text: 'Web UI', dir: 'rmf2_ui' },
+]
+
+/** Landing page of a module section. */
+const moduleLink = (dir: string) => `/${dir}/services/overview`
+
+// The six module links, and the same six as one dropdown. Only one of the two
+// is ever on screen: `NavModulesFit` measures the navbar and `custom.css`
+// swaps the links for the dropdown when they no longer fit. The marker spans
+// (`nav-module`, `nav-modules-label`) are what those CSS rules select on —
+// nav item text is rendered as HTML by the default theme.
+const moduleNavLinks = modules.map(({ text, dir }) => ({
+  text: `<span class="nav-module">${text}</span>`,
+  link: moduleLink(dir),
+}))
+
+const moduleNavDropdown = {
+  text: '<span class="nav-modules-label">Modules</span>',
+  items: modules.map(({ text, dir }) => ({ text, link: moduleLink(dir) })),
+}
+
 // https://vitepress.dev/reference/site-config
 export default withMermaid(
   defineConfig({
@@ -42,6 +72,8 @@ export default withMermaid(
       siteTitle: false,
       nav: [
         { text: 'Guide', link: '/guide/what-is-rmf2' },
+        ...moduleNavLinks,
+        moduleNavDropdown,
         { text: 'References', link: '/references/overview' },
         {
           text: process.env.VITE_DOCS_VERSION ?? 'latest',
@@ -71,20 +103,6 @@ export default withMermaid(
             ],
           },
           {
-            text: 'Module Documentation',
-            items: [
-              { text: 'Simulation (UE5)', link: '/guide/simulation' },
-              { text: 'VDA5050 — Master & Client', link: '/guide/vda5050' },
-              { text: 'MAPF (unified)', link: '/guide/mapf' },
-              {
-                text: 'Task & Task Orchestrator',
-                link: '/guide/task-orchestrator',
-              },
-              { text: 'Scheduler', link: '/guide/scheduler' },
-              { text: 'UI', link: '/guide/ui' },
-            ],
-          },
-          {
             text: 'How-tos',
             items: [
               { text: 'Launch scripts', link: '/guide/launch-scripts' },
@@ -93,6 +111,25 @@ export default withMermaid(
           },
           { text: 'Config & API References', link: '/references/overview' },
         ],
+
+        // One sidebar per module section, e.g. `/res_mapf/` -> "Services" and
+        // "Library", each listing its own pages. Grows as pages are added.
+        ...Object.fromEntries(
+          modules.map(({ dir }) => [
+            `/${dir}/`,
+            [
+              {
+                text: 'Services',
+                items: [{ text: 'Overview', link: moduleLink(dir) }],
+              },
+              {
+                text: 'Library',
+                items: [{ text: 'Overview', link: `/${dir}/library/overview` }],
+              },
+            ],
+          ])
+        ),
+
         '/references': {
           base: '/references/',
           items: [

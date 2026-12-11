@@ -1,34 +1,50 @@
-# VDA5050
+# VDA5050 Core
 
-**Repo:** `vda5050_fiware_repo` · **Image:** `vda5050_fiware:latest` · **Container:** `vda5050_fiware`
+**Repo:** [`ros-industrial/vda5050_core`](https://github.com/ros-industrial/vda5050_core)
 
-## What is VDA5050?
+C++ and Python libraries for implementing the
+[VDA5050 specification](https://github.com/VDA5050/VDA5050) across AGVs, AMRs and fleet
+control systems.
+
+## What it is
 
 [VDA5050](https://www.vda.de/en/topics/automotive-industry/vda-5050) is an open,
-vendor-neutral standard (by the German VDA) defining a common **interface between a
-central master control and Automated Guided Vehicles (AGVs / AMRs)**. It runs over
-**MQTT** and uses JSON messages — chiefly `order` (the route/actions a robot should do),
-`state` (what the robot reports back), `connection`, and `instantActions` — so robots
-from different vendors can be coordinated through one protocol. This project targets
-**v2.0.0** of the spec.
+vendor-neutral standard that defines a common interface between a **central master
+control** and **AGVs / AMRs**, carried over MQTT as JSON messages (`order`, `state`,
+`connection`, `instantActions`). `vda5050_core` implements **v2.0.0** of that
+specification as an embeddable library — it can be used in standalone native C++ drivers,
+ROS 2 packages, or Python-based systems.
 
-The bridge between **VDA5050** AGV communication (orders & state over MQTT) and the rest
-of the system. It plays the VDA5050 **master**: it issues/stitches orders to AGVs and
-tracks their state.
+## Features
+
+| Area        | Capabilities                                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Core**    | MQTT transport abstraction, protocol message types, JSON (de)serialization, specification validation, asynchronous execution |
+| **Client**  | Order processing, navigation / action / localization callbacks, robot state reporting, Open-RMF migration                    |
+| **Master**  | Robot onboarding & offboarding, layout loading, order and instant-action assignment, event-based callbacks                   |
+| **Layouts** | Layout Interchange Format (LIF) support                                                                                      |
+
+## In the demo stack
+
+The deployed service in the demo is the VDA5050 **bridge** — the seam where AGV
+communication (orders and state over MQTT) meets the rest of the system. It plays the
+**master**: it issues and stitches orders to AGVs and tracks their state.
+
+**Image:** `vda5050_fiware:latest` · **Container:** `vda5050_fiware`
 
 > 🚧 **Active development.** The current VDA5050 integration is an early, evolving
 > implementation. It's good enough to drive robots over MQTT for the demos, but order
 > stitching, state handling, and the broader data-model mapping are being actively
 > reworked. Expect this to grow — see [Future development](#future-development).
 
-## Master vs Client
+## Master vs client
 
-VDA5050 is a master/client protocol:
+VDA5050 is a master/client protocol, and `vda5050_core` provides both sides:
 
-| Side       | Who plays it                                                      | Responsibility                                                      |
-| ---------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Master** | this bridge (`vda5050_fiware`)                                    | Issues/stitches **orders**, tracks AGV **state**.                   |
-| **Client** | the AGVs — real robots or the [UE5 simulation](/guide/simulation) | Receives orders over MQTT, executes them, publishes **state** back. |
+| Side       | Who plays it                                                                   | Responsibility                                                     |
+| ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| **Master** | the bridge in the demo, your fleet control system in production                | Issues and stitches **orders**, tracks AGV **state**               |
+| **Client** | the AGV — real robot or the [UE5 simulation](/unreal_engine/services/overview) | Receives orders over MQTT, executes them, publishes **state** back |
 
 ## How it fits (MQTT layer)
 
@@ -125,3 +141,8 @@ docker logs vda5050_fiware --tail 50          # expect periodic "state" lines
 
 If robots never move, confirm the bridge and the AGV/sim can both reach
 `mosquitto:1883` on the shared network, and that the sim is online.
+
+## API reference
+
+- [C++ API reference](/references/vda5050_core/cpp/index.md)
+- [Python API reference](/references/vda5050_core/python/index.md)

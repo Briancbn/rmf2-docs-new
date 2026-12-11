@@ -23,10 +23,12 @@ docker compose -f docker-compose.dev.yml up -d
 ```
 
 This runs the essential communication broker for RMF Industrial Services
+
 - RabbitMQ Broker
 - Mosquitto MQTT Broker
 
 And the following RMF2 Services
+
 - VDA5050 Master
 - Robot Execution System
   - Plan Server
@@ -39,7 +41,7 @@ And the following RMF2 Services
 The stack publishes the host ports below. If a previous run — or any other process (your own Postgres, Redis, RabbitMQ, Mosquitto, etc.) — is already holding one of them, startup will fail. Before starting, make sure they are free.
 
 | Service           | Endpoint                                          |
-| -------           | --------                                          |
+| ----------------- | ------------------------------------------------- |
 | Task Scheduler    | `http://localhost:8080/task_scheduler`            |
 | Task Orchestrator | `http://localhost:8080/task_orchestrator`         |
 | Plan Server       | `http://localhost:8080/plan_server`               |
@@ -88,10 +90,11 @@ Here are the basics
   - `A`, `D` pan left and right
   - `Q`, `E` move up and down
 
-  View: Mouse  or Controller Right Stick
+  View: Mouse or Controller Right Stick
   - click on the screen and hold to move around
 
 Other controls
+
 - Tab `M` to show Map marker
 
 ## Troubleshooting
@@ -102,6 +105,7 @@ The stack runs its own brokers, so stop any system-wide ones that may conflict:
 sudo systemctl stop mosquitto.service 2>/dev/null || true
 sudo systemctl stop rabbitmq-server.service 2>/dev/null || true
 ```
+
 ::: tip
-See [Simulation Troubleshooting](./simulation#troubleshooting) if the simulation doesn't run as expected. Some environments (e.g. newer Ubuntu releases or mixed integrated/discrete GPU machines) may need extra steps.
+See [Simulation troubleshooting](/unreal_engine/services/overview#troubleshooting) if the simulation doesn't run as expected. Some environments (e.g. newer Ubuntu releases or mixed integrated/discrete GPU machines) may need extra steps.
 :::

@@ -1,12 +1,23 @@
 # Scheduler
 
-**Repo:** [`rmf2_scheduler`](https://github.com/ros-industrial/rmf2_scheduler)
+**Repo:** [`ros-industrial/rmf2_scheduler`](https://github.com/ros-industrial/rmf2_scheduler)
+
+Manages task schedules for RMF and RMF2.
 
 ::: warning Not part of the demo
-The Scheduler is **not** included in the `ros_industrial_demo` stack yet.
-
-It will be added in a future release.
+The Scheduler is **not** included in the `ros_industrial_demo` stack yet. It will be
+added in a future release.
 :::
+
+## What it is
+
+The Scheduler decides **when** work happens and **which resource** does it. It generates
+robot and machine tasks from work orders, estimates their durations, resolves their
+dependencies, optimizes the resulting schedule, and then hands tasks to the
+[Task Orchestrator](/rmf2_task_orchestrator/services/overview) for execution — adjusting the
+schedule as tasks are delayed, completed, cancelled or fail.
+
+Requires ROS 2 Humble or Jazzy.
 
 ## Design
 
@@ -218,3 +229,8 @@ You should receive a response similar to the following.
 RMF2 scheduler interprets and stores time in UTC timezone by default. The time
 output follows the [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 :::
+
+## API reference
+
+- [C++ API reference](/references/rmf2_scheduler/cpp/index.md)
+- [Python API reference](/references/rmf2_scheduler/python/index.md)
