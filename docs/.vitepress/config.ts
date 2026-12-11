@@ -49,6 +49,10 @@ export default withMermaid(
         },
       ],
 
+      search: {
+        provider: 'local',
+      },
+
       sidebar: {
         // Sidebar config for `guide` directory
         '/guide/': [
