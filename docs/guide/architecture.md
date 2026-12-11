@@ -18,20 +18,20 @@ flowchart LR
 
 | Module                | Role                                                                        | Deep dive                                                        |
 | --------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| **Task Orchestrator** | Decides _what_ to do — runs the workflow for each task and requests routes. | [Task Orchestrator →](/rmf2_task_orchestrator/services/overview) |
-| **MAPF**              | Decides _where to go_ — plans collision-free paths and drives execution.    | [RES MAPF →](/res_mapf/services/overview)                        |
-| **VDA5050**           | Talks to the robots — relays commands and reports state back.               | [VDA5050 Core →](/vda5050_core/services/overview)                |
-| **Simulation**        | Plays the robot fleet so the whole stack runs without hardware.             | [Unreal Engine →](/unreal_engine/services/overview)              |
+| **Task Orchestrator** | Decides _what_ to do — runs the workflow for each task and requests routes. | [Task Orchestrator →](/services/rmf2_task_orchestrator/overview) |
+| **MAPF**              | Decides _where to go_ — plans collision-free paths and drives execution.    | [RES MAPF →](/services/res_mapf/overview)                        |
+| **VDA5050**           | Talks to the robots — relays commands and reports state back.               | [VDA5050 Core →](/services/vda5050_core/overview)                |
+| **Simulation**        | Plays the robot fleet so the whole stack runs without hardware.             | [Unreal Engine →](/services/unreal_engine/overview)              |
 
 ## End-to-end flow
 
 1. A task is submitted.
-2. The [**Task Orchestrator**](/rmf2_task_orchestrator/services/overview) runs the task's workflow and
+2. The [**Task Orchestrator**](/services/rmf2_task_orchestrator/overview) runs the task's workflow and
    asks MAPF for routes.
-3. [**MAPF**](/res_mapf/services/overview) plans collision-free paths and drives their execution.
-4. [**VDA5050**](/vda5050_core/services/overview) relays the movement commands to the robots and reports
+3. [**MAPF**](/services/res_mapf/overview) plans collision-free paths and drives their execution.
+4. [**VDA5050**](/services/vda5050_core/overview) relays the movement commands to the robots and reports
    their state back up the chain.
-5. The [**Simulation**](/unreal_engine/services/overview) plays the role of the robot fleet, closing
+5. The [**Simulation**](/services/unreal_engine/overview) plays the role of the robot fleet, closing
    the loop for monitoring and the next planning cycle.
 
 ## Repository layout

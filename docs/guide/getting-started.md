@@ -107,5 +107,5 @@ sudo systemctl stop rabbitmq-server.service 2>/dev/null || true
 ```
 
 ::: tip
-See [Simulation troubleshooting](/unreal_engine/services/overview#troubleshooting) if the simulation doesn't run as expected. Some environments (e.g. newer Ubuntu releases or mixed integrated/discrete GPU machines) may need extra steps.
+See [Simulation troubleshooting](/services/unreal_engine/overview#troubleshooting) if the simulation doesn't run as expected. Some environments (e.g. newer Ubuntu releases or mixed integrated/discrete GPU machines) may need extra steps.
 :::

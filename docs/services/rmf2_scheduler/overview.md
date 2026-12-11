@@ -14,7 +14,7 @@ added in a future release.
 The Scheduler decides **when** work happens and **which resource** does it. It generates
 robot and machine tasks from work orders, estimates their durations, resolves their
 dependencies, optimizes the resulting schedule, and then hands tasks to the
-[Task Orchestrator](/rmf2_task_orchestrator/services/overview) for execution — adjusting the
+[Task Orchestrator](/services/rmf2_task_orchestrator/overview) for execution — adjusting the
 schedule as tasks are delayed, completed, cancelled or fail.
 
 Requires ROS 2 Humble or Jazzy.
@@ -232,5 +232,5 @@ output follows the [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601).
 
 ## API reference
 
-- [C++ API reference](/rmf2_scheduler/references/cpp/index.md)
-- [Python API reference](/rmf2_scheduler/references/python/index.md)
+- [C++ API reference](/modules/rmf2_scheduler/references/cpp/index.md)
+- [Python API reference](/modules/rmf2_scheduler/references/python/index.md)

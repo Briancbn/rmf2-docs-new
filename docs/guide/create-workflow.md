@@ -1,7 +1,7 @@
 # Create a workflow
 
 A workflow is a **Crossflow diagram**: a small JSON graph the
-[Task Orchestrator](/rmf2_task_orchestrator/services/overview) executes to coordinate one or more robots.
+[Task Orchestrator](/services/rmf2_task_orchestrator/overview) executes to coordinate one or more robots.
 This page shows how to author one from scratch, then how to send it.
 
 ::: tip Read the Crossflow handbook
@@ -37,7 +37,7 @@ branch.
 Each `node` names a `builder` the orchestrator registers — `MAPFGoToNode` (AMR move via AMQP),
 `MQTTTaskRequestNode` (transfer tasks: `liftrack` / `depalletize` / `droprack` via MQTT),
 `WaitAMRTaskNode`, `DefaultNode`. The `config` keys differ per builder — see
-[Workflow nodes](/rmf2_task_orchestrator/services/overview#workflow-nodes) for each one's parameters.
+[Workflow nodes](/services/rmf2_task_orchestrator/overview#workflow-nodes) for each one's parameters.
 :::
 
 ## Example: sequential pickup → dropoff
@@ -110,7 +110,7 @@ location, and puts it down. It chains a `MAPFGoToNode` (move) and a `MQTTTaskReq
 Reading it: start at `drive_to_rack` (the AMR moves to rack `P63`), `liftrack` picks the rack
 up, `drive_to_dropoff` moves to `P300`, `droprack` sets it down, then terminate. `coordinates`
 must be real map waypoints, and every `task_id` / `id` must be unique (see the Task Orchestrator
-[limitations](/rmf2_task_orchestrator/services/overview#limitations)).
+[limitations](/services/rmf2_task_orchestrator/overview#limitations)).
 
 ## Example: parallel multi-robot (fork → join)
 
@@ -128,7 +128,7 @@ before continuing to `terminate`.
 For N robots, building this by hand is tedious. The
 `send_parallel_workflow_3_robots.py` tester generates the fork/buffer/join ops
 programmatically — a good template to copy. See
-[Try it directly](/rmf2_task_orchestrator/services/overview#try-it-directly-send-to-test).
+[Try it directly](/services/rmf2_task_orchestrator/overview#try-it-directly-send-to-test).
 :::
 
 ## Run it in the editor

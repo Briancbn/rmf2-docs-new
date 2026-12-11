@@ -374,6 +374,55 @@ export function rewriteLinks(
  * its filename (`data_structures.md` -> "Data Structures"), which is what an
  * include-only fragment from a sphinx build is missing.
  */
+const SIZED_TAG = /<(?:img|video)\b[^>]*>/gi
+const SIZE_ATTR = /\s(width|height)=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi
+
+/** A size attribute as CSS: a bare number is pixels, a unit is kept as given. */
+function cssLength(value: string): string | undefined {
+  const size = value.trim()
+  if (/^\d+(\.\d+)?$/.test(size)) return `${size}px`
+  if (/^\d+(\.\d+)?(%|px|r?em|v[wh])$/.test(size)) return size
+  return undefined
+}
+
+/**
+ * Carry an image's `width` and `height` attributes into an inline style.
+ *
+ * The default theme sets `img { max-width: 100%; height: auto }`, and author
+ * CSS outranks a presentational attribute, so a screenshot a README sizes with
+ * `height="300"` is blown up to the full width of the column instead — and two
+ * of them meant to sit side by side end up stacked. An inline style is the one
+ * thing the theme rule cannot override, while its `max-width` still keeps the
+ * image inside the column.
+ */
+export function inlineSizes(markdown: string): string {
+  return outsideCode(markdown, (text) =>
+    text.replace(SIZED_TAG, (tag) => {
+      const style: string[] = []
+      for (const [, name, quoted, single, bare] of tag.matchAll(SIZE_ATTR)) {
+        const size = cssLength(quoted ?? single ?? bare)
+        // An explicit style is the author's own, and stands.
+        if (size && !new RegExp(`style=[^>]*\\b${name}\\s*:`, 'i').test(tag)) {
+          style.push(`${name}: ${size}`)
+        }
+      }
+      if (style.length === 0) return tag
+
+      const declarations = style.join('; ')
+      const merged = tag.replace(
+        /\sstyle=(["'])\s*([^"']*?)\s*\1/i,
+        (_match, quote: string, existing: string) =>
+          ` style=${quote}${declarations}; ${existing.replace(/;$/, '')}${quote}`
+      )
+      if (merged !== tag) return merged
+      return tag.replace(
+        /\s*\/?>$/,
+        (end) => ` style="${declarations}"${end.trim()}`
+      )
+    })
+  )
+}
+
 export function ensureTitle(markdown: string, filename: string): string {
   if (/^#\s+\S/m.test(markdown)) return markdown
 

@@ -93,20 +93,31 @@ docs/
 ├── guide/                     # guides
 │   ├── <page-name>.md         # individual guide pages
 │   └── ...
-├── <module>/                  # one per module, e.g. res_mapf/
-│   ├── services/              # the running service (hand-written)
-│   ├── library/               # the repo's own README and docs/, gitignored
-│   └── references/            # generated API references, gitignored
-│       └── <language>/        # both written by `pnpm docs:generate-api`
+├── services/                  # the running services (hand-written)
+│   └── <service>/             # one per service, e.g. res_mapf/
+│       └── overview.md
+├── modules/                   # the code behind them (generated)
+│   └── <module>/              # one per module, e.g. res_mapf/
+│       ├── library/           # the repo's own README and docs/, gitignored
+│       └── references/        # generated API references, gitignored
+│           └── <language>/    # both written by `pnpm docs:generate-api`
 └── .vitepress/
     ├── theme/                 # theme config, CSS overrides
     └── config.ts              # nav, sidebar, search
 ```
 
-Every module is a top-level nav entry whose sidebar holds **Services**, **Library** and
-**API References**. Only **Services** is written by hand here; the other two come from
-the module's own repo, generated into the `outDir` each entry in `rmf2.repos.json`
-names, so a module keeps all of its documentation in one place:
+The navbar carries two dropdowns, each over its own tree. **Services** are the
+hand-written pages for the running services, under `/services/<service>/`, and they
+share one sidebar so a reader can move between them. **Modules** are the code behind
+them, under `/modules/<module>/`, each with a sidebar holding **Library** and
+**API References** — both generated from the module's own repo into the `outDir` that
+its entry in `rmf2.repos.json` names, so nothing under `/modules/` is edited here.
+
+The two lists are declared separately in `config.ts`, so a service can be renamed or
+re-slugged without touching the module whose code implements it, and the sets need not
+stay the same size.
+
+Each manifest entry writes one of the two generated sections:
 
 | Manifest `type`                  | Writes                                                                                                                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -116,8 +127,10 @@ names, so a module keeps all of its documentation in one place:
 The `markdown` generator also translates what GitHub renders but VitePress does not:
 `> [!NOTE]` and friends become `:::` containers, links to files left behind in the repo
 become links to GitHub at the pinned version, referenced images are copied in, and
-syntax Vue would execute is escaped. It needs no toolchain — unlike the API generators,
-the markdown is already the source.
+syntax Vue would execute is escaped. Each image's `width` and `height` attributes are
+carried into an inline style, because the theme's own `img` rule would otherwise
+override them and blow a sized screenshot up to the full width of the column. It needs
+no toolchain — unlike the API generators, the markdown is already the source.
 
 Sections that only earn their place on GitHub can be left out with
 `excludeSections`, which takes heading titles and drops each one along with
@@ -126,7 +139,7 @@ everything under it, nested subsections included:
 ```json
 {
   "type": "markdown",
-  "outDir": "./docs/vda5050_core/library",
+  "outDir": "./docs/modules/vda5050_core/library",
   "excludeSections": ["Content", "Contents", "Table of Contents"]
 }
 ```
@@ -146,5 +159,5 @@ carries the grouping options for that language alone.
 - **Add a page:** create a `.md` file, then add it to the `sidebar` (and `nav` if
   top-level) in `docs/.vitepress/config.ts`.
 - **Internal links** use root-absolute paths without the `.md` extension, e.g.
-  `[RES MAPF](/res_mapf/services/overview)`.
+  `[RES MAPF](/services/res_mapf/overview)`.
 - **Callouts:** `::: tip` / `::: warning` / `::: danger` blocks are supported.

@@ -44,7 +44,7 @@ VDA5050 is a master/client protocol, and `vda5050_core` provides both sides:
 | Side       | Who plays it                                                                   | Responsibility                                                     |
 | ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | **Master** | the bridge in the demo, your fleet control system in production                | Issues and stitches **orders**, tracks AGV **state**               |
-| **Client** | the AGV — real robot or the [UE5 simulation](/unreal_engine/services/overview) | Receives orders over MQTT, executes them, publishes **state** back |
+| **Client** | the AGV — real robot or the [UE5 simulation](/services/unreal_engine/overview) | Receives orders over MQTT, executes them, publishes **state** back |
 
 ## How it fits (MQTT layer)
 
@@ -144,5 +144,5 @@ If robots never move, confirm the bridge and the AGV/sim can both reach
 
 ## API reference
 
-- [C++ API reference](/vda5050_core/references/cpp/index.md)
-- [Python API reference](/vda5050_core/references/python/index.md)
+- [C++ API reference](/modules/vda5050_core/references/cpp/index.md)
+- [Python API reference](/modules/vda5050_core/references/python/index.md)

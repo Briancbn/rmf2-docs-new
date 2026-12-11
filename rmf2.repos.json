@@ -7,18 +7,18 @@
     "docs": [
       {
         "type": "markdown",
-        "outDir": "./docs/vda5050_core/library",
+        "outDir": "./docs/modules/vda5050_core/library",
         "excludeSections": ["Content", "Contents", "Table of Contents"]
       },
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
-        "outDir": "./docs/vda5050_core/references/cpp"
+        "outDir": "./docs/modules/vda5050_core/references/cpp"
       },
       {
         "type": "griffe",
         "index": "https://pypi.org/simple",
-        "outDir": "./docs/vda5050_core/references/python"
+        "outDir": "./docs/modules/vda5050_core/references/python"
       }
     ]
   },
@@ -30,17 +30,17 @@
     "docs": [
       {
         "type": "markdown",
-        "outDir": "./docs/rmf2_scheduler/library"
+        "outDir": "./docs/modules/rmf2_scheduler/library"
       },
       {
         "type": "doxygen",
         "xmlPath": "docs/api/xml",
-        "outDir": "./docs/rmf2_scheduler/references/cpp"
+        "outDir": "./docs/modules/rmf2_scheduler/references/cpp"
       },
       {
         "type": "griffe",
         "index": "https://pypi.org/simple",
-        "outDir": "./docs/rmf2_scheduler/references/python"
+        "outDir": "./docs/modules/rmf2_scheduler/references/python"
       }
     ]
   },
@@ -52,7 +52,7 @@
     "docs": [
       {
         "type": "markdown",
-        "outDir": "./docs/res_mapf/library",
+        "outDir": "./docs/modules/res_mapf/library",
         "excludeSections": ["Table of Contents"]
       },
       {
@@ -64,7 +64,7 @@
           "res_plan_server",
           "res_pybullet"
         ],
-        "outDir": "./docs/res_mapf/references/python"
+        "outDir": "./docs/modules/res_mapf/references/python"
       }
     ]
   },
@@ -76,12 +76,12 @@
     "docs": [
       {
         "type": "markdown",
-        "outDir": "./docs/rmf2_task_orchestrator/library"
+        "outDir": "./docs/modules/rmf2_task_orchestrator/library"
       },
       {
         "type": "rustdoc",
         "crateName": "rmf2_task_orchestrator",
-        "outDir": "./docs/rmf2_task_orchestrator/references/rust"
+        "outDir": "./docs/modules/rmf2_task_orchestrator/references/rust"
       }
     ]
   },
@@ -94,7 +94,7 @@
       {
         "type": "markdown",
         "docsDir": "Documentation",
-        "outDir": "./docs/unreal_engine/library"
+        "outDir": "./docs/modules/unreal_engine/library"
       }
     ]
   },
@@ -106,7 +106,7 @@
     "docs": [
       {
         "type": "markdown",
-        "outDir": "./docs/rmf2_ui/library",
+        "outDir": "./docs/modules/rmf2_ui/library",
         "excludeSections": ["Content"]
       }
     ]

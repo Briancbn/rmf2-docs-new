@@ -15,6 +15,7 @@ import {
   dropSections,
   ensureTitle,
   escapeVueSyntax,
+  inlineSizes,
   rewriteLinks,
   type LinkTarget,
 } from './rewrite'
@@ -157,6 +158,7 @@ export const markdownGenerator: ApiDocsGenerator = {
       const filename = posix.basename(outputPath)
       let content = convertAlerts(kept)
       content = rewriteLinks(content, pagePath, outputPath, resolveLink)
+      content = inlineSizes(content)
       content = escapeVueSyntax(content)
       content = ensureTitle(content, filename)
 

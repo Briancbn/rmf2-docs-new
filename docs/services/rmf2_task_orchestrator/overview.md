@@ -28,7 +28,7 @@ A few related concepts show up across the system — worth pinning down:
 
 | Term                 | What it is                                                                                                                                                                                |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TaskRequest**      | A single requested action on an asset (e.g. `liftrack`, `depalletize`). See the [simulation TaskRequest format](/unreal_engine/services/overview#control-a-device-task-request-via-mqtt). |
+| **TaskRequest**      | A single requested action on an asset (e.g. `liftrack`, `depalletize`). See the [simulation TaskRequest format](/services/unreal_engine/overview#control-a-device-task-request-via-mqtt). |
 | **Schedule**         | A wrapper carrying a **workflow diagram** (`{ id, type: "Schedule", payload: <diagram> }`) published to the AMQP `@RECEIVE@` exchange.                                                    |
 | **Workflow diagram** | A Crossflow graph of operations (fork / nodes / join). Samples in `workflow_executor/diagrams/`.                                                                                          |
 | **TaskStatus**       | Progress/completion messages emitted as the workflow runs.                                                                                                                                |
@@ -327,4 +327,4 @@ curl -sf http://localhost:2727/health_check && echo "orchestrator up"
 
 ## API reference
 
-- [Rust API reference](/rmf2_task_orchestrator/references/rust/index.md)
+- [Rust API reference](/modules/rmf2_task_orchestrator/references/rust/index.md)

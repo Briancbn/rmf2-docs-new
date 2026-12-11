@@ -342,4 +342,4 @@ Then try:
 
 - [Architecture](/guide/architecture) — how the modules fit together
 - [Getting Started](/guide/getting-started) — bringing up the full stack
-- [VDA5050 Core](/vda5050_core/services/overview) — the protocol the AGVs speak
+- [VDA5050 Core](/services/vda5050_core/overview) — the protocol the AGVs speak
