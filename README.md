@@ -107,8 +107,9 @@ docs/
 ```
 
 The navbar carries two dropdowns, each over its own tree. **Services** are the
-hand-written pages for the running services, under `/services/<service>/`, and they
-share one sidebar so a reader can move between them. **Modules** are the code behind
+hand-written pages for the running services, under `/services/<service>/`. Each is a
+section of its own, holding that service's pages — only an `Overview` so far — and all
+of them share one sidebar, so a reader can move between services without the navbar. **Modules** are the code behind
 them, under `/modules/<module>/`, each with a sidebar holding **Library** and
 **API References** — both generated from the module's own repo into the `outDir` that
 its entry in `rmf2.repos.json` names, so nothing under `/modules/` is edited here.

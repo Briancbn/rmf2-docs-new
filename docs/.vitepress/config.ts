@@ -105,34 +105,42 @@ export default withMermaid(
       },
 
       sidebar: {
-        // One sidebar for every service page, listing all of them, so a reader
+        // One section per service, each holding that service's own pages —
+        // only an `Overview` so far. They share a single sidebar so a reader
         // comparing two services moves between them without going back to the
-        // navbar. A service that grows past its overview wants its own
-        // `'/services/<dir>/'` key here, ahead of this one — VitePress picks
-        // the longest matching prefix.
+        // navbar, and a service that grows gains its pages inside its own
+        // section rather than lengthening a flat list. `base` carries the
+        // section's directory, so each `link` below it is relative to that.
         '/services/': [
           {
-            text: 'Services',
-            items: [
-              {
-                text: 'Unreal Engine',
-                link: '/services/unreal_engine/overview',
-              },
-              {
-                text: 'VDA5050 Core',
-                link: '/services/vda5050_core/overview',
-              },
-              { text: 'RES MAPF', link: '/services/res_mapf/overview' },
-              {
-                text: 'Task Orchestrator',
-                link: '/services/rmf2_task_orchestrator/overview',
-              },
-              {
-                text: 'Scheduler',
-                link: '/services/rmf2_scheduler/overview',
-              },
-              { text: 'Web UI', link: '/services/rmf2_ui/overview' },
-            ],
+            text: 'Unreal Engine',
+            base: '/services/unreal_engine/',
+            items: [{ text: 'Overview', link: 'overview' }],
+          },
+          {
+            text: 'VDA5050 Core',
+            base: '/services/vda5050_core/',
+            items: [{ text: 'Overview', link: 'overview' }],
+          },
+          {
+            text: 'RES MAPF',
+            base: '/services/res_mapf/',
+            items: [{ text: 'Overview', link: 'overview' }],
+          },
+          {
+            text: 'Task Orchestrator',
+            base: '/services/rmf2_task_orchestrator/',
+            items: [{ text: 'Overview', link: 'overview' }],
+          },
+          {
+            text: 'Scheduler',
+            base: '/services/rmf2_scheduler/',
+            items: [{ text: 'Overview', link: 'overview' }],
+          },
+          {
+            text: 'Web UI',
+            base: '/services/rmf2_ui/',
+            items: [{ text: 'Overview', link: 'overview' }],
           },
         ],
 
